@@ -100,10 +100,16 @@ section{
 	background-color: var(--black);
 }
 
+.est-invisible{
+	transform: translateY(-100%)
+}
+
 header{
 	position: fixed;
 	z-index: 99;
 	width: 100vw;
+	transform: translateY(0);
+	transition: transform .6s ease;
 	background-color: gray;
 	.container{
 		display: flex;
@@ -211,11 +217,13 @@ header{
 		background-color: red;
 		min-width: 100%;
 		flex:1;
+		translate: var(--shift);
+		transition: translate .6s ease;
+		padding:30px;
 	}
 	.text-container{
-		--pos : center;
+		--shift : -100%;
 		display: flex;
-		justify-content: var(--pos);
 		width:500px;
 		height:400px;
 		overflow: hidden;

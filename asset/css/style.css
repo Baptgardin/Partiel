@@ -187,7 +187,10 @@ header{
 			&:hover{
 				scale:1.25;
 			}
-			transition: scale .36s ease;
+			transition:
+				scale .36s ease,
+				rotate .6s ease,
+				left .6s ease;
 		}
 		.left{
 			rotate: calc(-20deg);
@@ -199,15 +202,20 @@ header{
 		}
 		.center{
 			background-color: grey;
+			rotate: 0deg;
+			left: 0;
 			z-index: 10;
 		}
 	}
 	.promos-box{
 		background-color: red;
-		width:500px;
-		height:400px;
+		min-width: 100%;
+		flex:1;
 	}
 	.text-container{
+		--pos : center;
+		display: flex;
+		justify-content: var(--pos);
 		width:500px;
 		height:400px;
 		overflow: hidden;

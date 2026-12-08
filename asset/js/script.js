@@ -1,14 +1,10 @@
 const header = document?.querySelector("header")
 const cardsContainer = document?.querySelector(".container-cards")
-console.log(cardsContainer)
 const cards = cardsContainer?.querySelectorAll(".card")
-console.log(cards)
+const textContainer = cardsContainer?.querySelector(".text-container")
 
 cards.forEach(card=>{
     card.addEventListener('click' , function(e){
-        console.log("Carte cliqué")
-        console.log(card.classList)
-        console.log(card.dataset.id)
         cardClic(card.dataset.id)
     } )
 })
@@ -21,15 +17,18 @@ function cardClic(cardId){
         cards[0].classList.add('center')
         cards[1].classList.add('right')
         cards[2].classList.add('left')
+        textContainer.style.setProperty('--pos' , 'start')
     }
     else if(cardId == 2){
         cards[1].classList.add('center')
         cards[2].classList.add('right')
         cards[0].classList.add('left')
+        textContainer.style.setProperty('--pos' , 'center')
     }
     else if(cardId == 3){
         cards[2].classList.add('center')
         cards[0].classList.add('right')
         cards[1].classList.add('left')
+        textContainer.style.setProperty('--pos' , 'end')
     }
 }

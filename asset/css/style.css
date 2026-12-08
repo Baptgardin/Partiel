@@ -100,7 +100,111 @@ section{
 	background-color: var(--black);
 }
 
+header{
+	position: fixed;
+	z-index: 99;
+	width: 100vw;
+	background-color: gray;
+	.container{
+		display: flex;
+		justify-content: space-between;
+		gap : 25rem;
+		align-items: center;
+		height: 160px;
+		.header-left,
+		.header-right,
+		.logo-container{
+			background-color: red;
+			min-width: 160px;
+			min-height: 80px;
+		}
 
+	}
+}
+
+.hero{
+	background-color: #232323;
+	width: 100%;
+	height: 100%;
+	padding: 0;
+	video{
+		inset:0;
+		object-fit: cover;
+		height: 100vh;
+		width: 100vw;
+	}
+}
+.presentation-marque{
+	padding: 0 120px;
+	background-color: #777777;
+	height: 1000px;
+	align-content: center;
+	.container{
+		padding: 0;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		align-content: center;
+		width: auto;
+		.marque-box{
+			background-color: red;
+			height: 500px;
+			width: 600px;
+		}
+		picture{
+			height: 500px;
+			width: 300px;
+			align-content: center;
+			img{
+				object-fit: cover;
+			}
+		}
+	}
+}
+
+.presentation-promos{
+	padding: 0 120px;
+	background-color:#232323;
+	height: 1000px;
+	align-content: center;
+	.container{
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+	.cards{
+		position: relative;
+		height:400px;
+		.card{
+			--card-width:200px;
+			--card-height:400px;
+			position: absolute;
+			background-color:red;
+			width:var(--card-width);
+			height:var(--card-height);
+			&:hover{
+				scale:1.25;
+			}
+			transition: scale .36s ease;
+		}
+		.left{
+			rotate: calc(-20deg);
+			left: -75px;
+		}
+		.right{
+			rotate: calc(20deg);
+			left:75px;
+		}
+		.center{
+			background-color: grey;
+		}
+	}
+	.promos-box{
+		background-color: red;
+		width:500px;
+		height:400px;
+	}
+}
 
 .row{
 	display: grid;
@@ -113,12 +217,6 @@ section{
 	margin-right: 150px;
 }
 
-header{
-    .container{
-        display: flex;
-        justify-content: space-between;
-    }
-}
 
 .col-
 .col-1 {

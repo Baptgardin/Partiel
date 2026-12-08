@@ -38,20 +38,34 @@
     </section>
 
     <section class="presentation-promos">
-        <div class="container row">
+        <div class="container-cards row">
             <div class="cards col-6 col-sm-12" aria-hidden="true">
-                <div class="card left"></div>
-                <div class="card right"></div>
-                <div class="card center"></div>
+                <picture data-id="1" class="card left">
+                    <img src="asset/img/image_bouteille.png" alt="">
+                </picture>
+                <picture data-id="2" class="card center">
+                    <img src="asset/img/image.png" alt="">
+                </picture>
+                <picture data-id="3" class="card right">
+                    <img src="" alt="">
+                </picture>
             </div>
-            <div class="promos-box col-6 col-sm-12">
-                <p>Présentation<br>globale de chaque<br>promo</p>
+            <div class="text-container">
+                <div data-id="1" class="promos-box left col-6 col-sm-12">
+                    <p>Présentation globale de promo left</p>
+                </div>
+                <div data-id="2" class="promos-box center col-6 col-sm-12">
+                    <p>Présentation globale de promo centre</p>
+                </div>
+                <div data-id="3" class="promos-box right col-6 col-sm-12">
+                    <p>Présentation globale de promo droite</p>
+                </div>
             </div>
         </div>
     </section>
 
     <footer>
     </footer>
-
+    <script src="asset/js/script.js" async></script>
 </body>
 </html>

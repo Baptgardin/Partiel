@@ -167,10 +167,12 @@ header{
 	background-color:#232323;
 	height: 1000px;
 	align-content: center;
-	.container{
+	.container-cards{
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
+		padding: 0 240px;
+		gap:5rem;
 	}
 	.cards{
 		position: relative;
@@ -197,12 +199,18 @@ header{
 		}
 		.center{
 			background-color: grey;
+			z-index: 10;
 		}
 	}
 	.promos-box{
 		background-color: red;
 		width:500px;
 		height:400px;
+	}
+	.text-container{
+		width:500px;
+		height:400px;
+		overflow: hidden;
 	}
 }
 

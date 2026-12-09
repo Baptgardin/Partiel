@@ -7,11 +7,12 @@
 :root{
 	--base-px:10px;
 	--grid-gap: 2rem;
-	--grey:#EFEFEF;
-	--black:#232323;
-	--yellow:#f7d9c4;
 	--white:#fff;
-	--dark-grey:#777777;
+	--gold_logo: #a9822f;
+	--gold_courant:#7a5c1e;
+	--gold_reflet: #c9a24a;
+	--bleu_bulle : #a9d3ec;
+	--bleu_givre: #d6ebf7;
 }
 
 html{
@@ -107,10 +108,10 @@ section{
 header{
 	position: fixed;
 	z-index: 99;
-	width: 100vw;
+	width: 100%;
 	transform: translateY(0);
 	transition: transform .6s ease;
-	background-color: gray;
+	background-color: var(--bleu_givre);
 	.container{
 		display: flex;
 		justify-content: space-between;
@@ -131,33 +132,34 @@ header{
 .hero{
 	background-color: #232323;
 	width: 100%;
-	height: 100%;
+	height: 100vh;
 	padding: 0;
 	video{
 		inset:0;
 		object-fit: cover;
-		height: 100vh;
-		width: 100vw;
+		height: 100%;
+		width: 100%;
 	}
 }
 .presentation-marque{
 	padding: 0 120px;
-	background-color: #777777;
-	height: 1000px;
-	align-content: center;
+	background-color: var(--white);
+	height: 3020px;
 	.container{
 		padding: 0;
+		top: 120px;
 		display: flex;
 		justify-content: space-between;
-		align-items: center;
-		align-content: center;
 		width: auto;
+		height: 3020px;
 		.marque-box{
 			background-color: red;
 			height: 500px;
 			width: 600px;
 		}
 		picture{
+			position: sticky;
+			top:180px;
 			height: 500px;
 			width: 300px;
 			align-content: center;
@@ -170,51 +172,62 @@ header{
 
 .presentation-promos{
 	padding: 0 120px;
-	background-color:#232323;
+	background-color:var(--white);
 	height: 1000px;
 	align-content: center;
 	.container-cards{
 		display: flex;
 		align-items: center;
+		align-content: center;
 		justify-content: space-between;
 		padding: 0 240px;
 		gap:5rem;
 	}
 	.cards{
 		position: relative;
-		height:400px;
+		height:600px;
 		.card{
-			--card-width:200px;
-			--card-height:400px;
+			--card-width:350px;
+			--card-height:600px;
 			position: absolute;
-			background-color:red;
+			background-color: var(--bleu_bulle);
 			width:var(--card-width);
 			height:var(--card-height);
+			overflow: hidden;
 			&:hover{
 				scale:1.25;
 			}
 			transition:
 				scale .36s ease,
 				rotate .6s ease,
-				left .6s ease;
+				left .6s ease,
+				background-color .6s ease;
+			img{
+				height:var(--card-height);
+				object-fit: cover;
+			}
 		}
 		.left{
+			scale:0.9;
 			rotate: calc(-20deg);
-			left: -75px;
+			left: -200px;
+			z-index: 2;
 		}
 		.right{
+			scale:0.9;
 			rotate: calc(20deg);
-			left:75px;
+			left:200px;
+			z-index: 1;
 		}
 		.center{
-			background-color: grey;
+			background-color: var(--gold_reflet);
 			rotate: 0deg;
 			left: 0;
 			z-index: 10;
 		}
 	}
 	.promos-box{
-		background-color: red;
+		background-color: var(--bleu_givre);
 		min-width: 100%;
 		flex:1;
 		translate: var(--shift);
@@ -470,4 +483,133 @@ header{
 	[class*=col-] {
 		grid-column: span 12 !important;
 	}
+}
+/* ===== INTRO CHAMPAGNE : à coller à la fin de style.css ===== */
+body:has(#intro){
+	overflow: hidden; /* pas de scroll pendant l'intro */
+}
+
+#intro{
+	--r: -200px; /* rayon du cercle qui révèle le site (piloté par le JS) */
+	--f: 180px;  /* douceur du bord du cercle */
+	position: fixed;
+	inset: 0;
+	z-index: 9999;
+	overflow: hidden;
+}
+
+/* Voile blanc : un cercle part du centre et laisse apparaître le site */
+.intro-voile{
+	position: absolute;
+	inset: 0;
+	background: #fefefe;
+	-webkit-mask-image: radial-gradient(circle at 50% 50%, transparent var(--r), #000 calc(var(--r) + var(--f)));
+	mask-image: radial-gradient(circle at 50% 50%, transparent var(--r), #000 calc(var(--r) + var(--f)));
+}
+
+/* Bouteille en bas à gauche (le bouchon est le point de pivot) */
+.intro-bouteille{
+	--h: min(112vh, 210vw);
+	position: absolute;
+	left: 30%;
+	top: 42%;
+	height: var(--h);
+	aspect-ratio: 4 / 15;
+	margin: calc(var(--h) * -0.0667) 0 0 calc(var(--h) * -0.1333);
+	transform-origin: 50% 6.67%;
+	opacity: 0;
+	will-change: transform;
+	pointer-events: none;
+}
+.intro-bouteille svg{
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	display: block;
+	overflow: visible;
+}
+
+/* Le bouchon vole indépendamment de la bouteille */
+.intro-bouchon{
+	position: absolute;
+	inset: 0;
+	transform-origin: 50% 6.67%;
+	will-change: transform;
+	filter: drop-shadow(0 12px 14px rgba(0, 0, 0, .25));
+}
+
+/* Le liège n'apparaît qu'une fois le bouchon sorti du goulot */
+.intro-tige{
+	opacity: 0;
+}
+.intro--ouvert .intro-tige{
+	opacity: 1;
+}
+
+/* Éclat doré au moment du "pop" */
+.intro-eclat{
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 260px;
+	height: 260px;
+	margin: -130px 0 0 -130px;
+	border-radius: 50%;
+	background: radial-gradient(circle, rgba(255, 236, 160, .95) 0, rgba(240, 200, 90, .5) 35%, transparent 70%);
+	opacity: 0;
+	pointer-events: none;
+}
+
+/* Bulles et paillettes dorées */
+.intro-bulles{
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+.intro-bulle{
+	position: absolute;
+	left: 0;
+	top: 0;
+	border-radius: 50%;
+	opacity: 0;
+	background: radial-gradient(circle at 32% 30%, #fff 0 18%, rgba(170, 205, 255, .35) 60%, rgba(90, 150, 230, .55) 100%);
+	border: 1px solid rgba(80, 140, 225, .5);
+}
+.intro-bulle--or{
+	background: radial-gradient(circle at 32% 30%, #fff6c9, #e8c15a 60%, #b8901f);
+	border: 0;
+}
+
+.intro-passer{
+	position: absolute;
+	right: 24px;
+	bottom: 24px;
+	padding: 1rem 2.2rem;
+	font: inherit;
+	font-size: 1.4rem;
+	line-height: 2rem;
+	letter-spacing: .1em;
+	text-transform: uppercase;
+	color: var(--black);
+	background: rgba(255, 255, 255, .75);
+	border: 1px solid var(--black);
+	border-radius: 999px;
+	cursor: pointer;
+	transition: background .3s ease, color .3s ease;
+}
+.intro-passer:hover{
+	background: var(--black);
+	color: var(--white);
+}
+
+/* Écran en portrait : la bouteille se décale un peu vers le centre */
+@media (max-aspect-ratio: 1 / 1){
+	.intro-bouteille{ left: 40%; }
+}
+
+/* Sécurités : pas d'intro sans JS ni si l'utilisateur réduit les animations */
+@media (scripting: none), (prefers-reduced-motion: reduce){
+	#intro{ display: none; }
+	body:has(#intro){ overflow: auto; }
 }
